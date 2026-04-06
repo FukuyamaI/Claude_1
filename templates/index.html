@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ルーティン未来予測アプリ</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>🔮 ルーティン未来予測</h1>
+      <p class="subtitle">今の習慣が、あなたの未来を作る</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="record">📝 記録する</button>
+      <button class="tab-btn" data-tab="predict">🔭 未来を予測</button>
+      <button class="tab-btn" data-tab="history">📅 記録一覧</button>
+    </div>
+
+    <!-- 記録タブ -->
+    <section id="tab-record" class="tab-content active">
+      <div class="card">
+        <h2>今日のルーティンを記録</h2>
+        <form id="routine-form">
+          <div class="form-group">
+            <label>📅 日付</label>
+            <input type="date" id="input-date" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>💻 デスクワーク時間</label>
+              <div class="input-unit">
+                <input type="number" id="desk-work" min="0" max="24" step="0.5" value="8">
+                <span>時間</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>😴 睡眠時間</label>
+              <div class="input-unit">
+                <input type="number" id="sleep" min="0" max="24" step="0.5" value="7">
+                <span>時間</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>🏃 運動時間</label>
+              <div class="input-unit">
+                <input type="number" id="exercise" min="0" max="300" step="5" value="0">
+                <span>分</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>📱 SNS利用時間</label>
+              <div class="input-unit">
+                <input type="number" id="sns" min="0" max="24" step="0.5" value="2">
+                <span>時間</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>🥗 食事の質</label>
+            <div class="rating-group" id="diet-rating">
+              <button type="button" class="rating-btn" data-value="1">😰 最悪</button>
+              <button type="button" class="rating-btn" data-value="2">😕 悪い</button>
+              <button type="button" class="rating-btn active" data-value="3">😐 普通</button>
+              <button type="button" class="rating-btn" data-value="4">😊 良い</button>
+              <button type="button" class="rating-btn" data-value="5">🥦 完璧</button>
+            </div>
+            <input type="hidden" id="diet-score" value="3">
+          </div>
+
+          <div class="form-group">
+            <label>😤 ストレスレベル</label>
+            <div class="rating-group" id="stress-rating">
+              <button type="button" class="rating-btn" data-value="1">😌 なし</button>
+              <button type="button" class="rating-btn" data-value="2">🙂 少し</button>
+              <button type="button" class="rating-btn active" data-value="3">😐 普通</button>
+              <button type="button" class="rating-btn" data-value="4">😟 高め</button>
+              <button type="button" class="rating-btn" data-value="5">🤯 限界</button>
+            </div>
+            <input type="hidden" id="stress-level" value="3">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>🚬 喫煙 (日数/週)</label>
+              <input type="number" id="smoking" min="0" max="7" value="0">
+            </div>
+            <div class="form-group">
+              <label>🍺 飲酒 (日数/週)</label>
+              <input type="number" id="alcohol" min="0" max="7" value="0">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>📝 メモ (任意)</label>
+            <textarea id="notes" rows="2" placeholder="気になること、変化など..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">記録する</button>
+        </form>
+        <div id="save-message" class="message hidden"></div>
+      </div>
+    </section>
+
+    <!-- 予測タブ -->
+    <section id="tab-predict" class="tab-content">
+      <div class="card">
+        <h2>🔮 AIによる未来予測</h2>
+        <p class="description">記録されたルーティンをAIが分析し、このまま続けた場合の未来を予測します。</p>
+        <button id="predict-btn" class="btn btn-predict">予測を生成する</button>
+        <div id="predict-loading" class="loading hidden">
+          <div class="spinner"></div>
+          <p>AIが分析中... しばらくお待ちください</p>
+        </div>
+        <div id="predict-error" class="error-msg hidden"></div>
+      </div>
+
+      <div id="prediction-result" class="hidden">
+        <div class="card analysis-card">
+          <h3>📊 現在の習慣分析</h3>
+          <p id="routine-analysis"></p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item card" id="pred-1y">
+            <div class="timeline-header">
+              <span class="timeline-year">1年後</span>
+              <div class="health-score">
+                <span class="score-label">健康スコア</span>
+                <span class="score-value" id="score-1y"></span>
+              </div>
+            </div>
+            <h3 id="title-1y"></h3>
+            <p id="body-1y"></p>
+            <div class="tags-section">
+              <div id="risks-1y" class="tags risks"></div>
+              <div id="positives-1y" class="tags positives"></div>
+            </div>
+          </div>
+
+          <div class="timeline-connector">↓</div>
+
+          <div class="timeline-item card" id="pred-5y">
+            <div class="timeline-header">
+              <span class="timeline-year">5年後</span>
+              <div class="health-score">
+                <span class="score-label">健康スコア</span>
+                <span class="score-value" id="score-5y"></span>
+              </div>
+            </div>
+            <h3 id="title-5y"></h3>
+            <p id="body-5y"></p>
+            <div class="tags-section">
+              <div id="risks-5y" class="tags risks"></div>
+              <div id="positives-5y" class="tags positives"></div>
+            </div>
+          </div>
+
+          <div class="timeline-connector">↓</div>
+
+          <div class="timeline-item card" id="pred-10y">
+            <div class="timeline-header">
+              <span class="timeline-year">10年後</span>
+              <div class="health-score">
+                <span class="score-label">健康スコア</span>
+                <span class="score-value" id="score-10y"></span>
+              </div>
+            </div>
+            <h3 id="title-10y"></h3>
+            <p id="body-10y"></p>
+            <div class="tags-section">
+              <div id="risks-10y" class="tags risks"></div>
+              <div id="positives-10y" class="tags positives"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card advice-card">
+          <h3>💡 改善アドバイス</h3>
+          <ul id="advice-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 記録一覧タブ -->
+    <section id="tab-history" class="tab-content">
+      <div class="card">
+        <h2>📅 記録一覧</h2>
+        <div id="history-list">
+          <p class="empty-msg">記録を読み込み中...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
