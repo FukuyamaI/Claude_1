@@ -52,6 +52,11 @@ def index():
     return render_template("index.html")
 
 
+@app.route("/enma")
+def enma():
+    return render_template("enma.html")
+
+
 @app.route("/api/routines", methods=["GET"])
 def get_routines():
     conn = get_db()
