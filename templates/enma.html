@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>閻魔様への告げ口</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/enma.css">
+</head>
+<body>
+  <div class="embers-bg" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <p class="header-label">〜 地獄の大王に直訴せよ 〜</p>
+      <h1>閻魔様への告げ口</h1>
+      <p class="subtitle">あなたの怒りと不満を、閻魔様が代わりに裁く</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="enma-section">
+      <div class="enma-wrapper" id="enma-wrapper">
+        <!-- Enma SVG -->
+        <svg id="enma-svg" viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg" aria-label="閻魔大王">
+          <!-- Throne back -->
+          <rect x="30" y="310" width="240" height="110" rx="8" fill="#1c0000" stroke="#6b1111" stroke-width="2"/>
+          <rect x="20" y="295" width="260" height="22" rx="6" fill="#250500" stroke="#8b2020" stroke-width="1.5"/>
+          <rect x="60" y="285" width="180" height="18" rx="4" fill="#2a0800" stroke="#8b2020" stroke-width="1.5"/>
+          <!-- Throne side pillars -->
+          <rect x="28" y="280" width="22" height="140" rx="6" fill="#1c0000" stroke="#6b1111" stroke-width="1.5"/>
+          <rect x="250" y="280" width="22" height="140" rx="6" fill="#1c0000" stroke="#6b1111" stroke-width="1.5"/>
+          <!-- Throne ornaments -->
+          <circle cx="39" cy="284" r="7" fill="#8b0000" stroke="#c8930a" stroke-width="1.5"/>
+          <circle cx="261" cy="284" r="7" fill="#8b0000" stroke="#c8930a" stroke-width="1.5"/>
+
+          <!-- Body / Robes -->
+          <path d="M90 270 Q82 310 75 420 L225 420 Q218 310 210 270 Z" fill="#110000" stroke="#6b1111" stroke-width="1.5"/>
+          <line x1="150" y1="270" x2="150" y2="420" stroke="#c8930a" stroke-width="2" opacity="0.7"/>
+          <path d="M75 335 Q150 355 225 335" stroke="#c8930a" stroke-width="1.5" fill="none" opacity="0.7"/>
+          <!-- Collar decoration -->
+          <path d="M105 270 Q150 285 195 270" stroke="#c8930a" stroke-width="2" fill="none"/>
+
+          <!-- Left arm -->
+          <path d="M90 275 Q55 290 40 318 Q50 328 58 320 Q72 298 95 288 Z" fill="#110000" stroke="#6b1111" stroke-width="1.5"/>
+          <!-- Right arm + 笏 (mace) -->
+          <path d="M210 275 Q245 290 258 318 Q248 328 240 320 Q226 298 205 288 Z" fill="#110000" stroke="#6b1111" stroke-width="1.5"/>
+          <rect x="252" y="300" width="9" height="85" rx="4" fill="#c8930a" stroke="#d4a030" stroke-width="1"/>
+          <rect x="247" y="294" width="19" height="12" rx="4" fill="#c8930a" stroke="#d4a030" stroke-width="1"/>
+          <circle cx="256" cy="294" r="5" fill="#ffcc44"/>
+
+          <!-- Neck -->
+          <rect x="132" y="238" width="36" height="36" rx="6" fill="#6b1515"/>
+
+          <!-- Head / Face -->
+          <ellipse cx="150" cy="185" rx="78" ry="82" fill="#7a1515"/>
+          <ellipse cx="150" cy="188" rx="72" ry="76" fill="#8a1a1a"/>
+
+          <!-- Crown base brim -->
+          <rect x="88" y="98" width="124" height="20" rx="5" fill="#150500" stroke="#c8930a" stroke-width="2"/>
+          <!-- Crown tower -->
+          <rect x="110" y="18" width="80" height="88" rx="6" fill="#150500" stroke="#c8930a" stroke-width="2"/>
+          <!-- Crown top -->
+          <path d="M150 4 L137 18 L163 18 Z" fill="#c8930a"/>
+          <rect x="143" y="3" width="14" height="5" rx="2" fill="#c8930a"/>
+          <!-- Crown character 王 -->
+          <text x="150" y="78" font-size="38" text-anchor="middle" fill="#c8930a" font-family="serif" font-weight="900">王</text>
+          <!-- Crown side ornaments -->
+          <circle cx="118" cy="107" r="6" fill="#8b0000" stroke="#c8930a" stroke-width="1.5"/>
+          <circle cx="150" cy="107" r="6" fill="#8b0000" stroke="#c8930a" stroke-width="1.5"/>
+          <circle cx="182" cy="107" r="6" fill="#8b0000" stroke="#c8930a" stroke-width="1.5"/>
+
+          <!-- Angry eyebrows -->
+          <path d="M92 145 Q110 133 132 142" stroke="#110000" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <path d="M168 142 Q190 133 208 145" stroke="#110000" stroke-width="9" fill="none" stroke-linecap="round"/>
+
+          <!-- Eye whites -->
+          <ellipse cx="118" cy="163" rx="19" ry="16" fill="#fff8e7"/>
+          <ellipse cx="182" cy="163" rx="19" ry="16" fill="#fff8e7"/>
+          <!-- Irises - glowing red -->
+          <circle cx="118" cy="165" r="12" fill="#cc1100"/>
+          <circle cx="182" cy="165" r="12" fill="#cc1100"/>
+          <!-- Pupils -->
+          <circle cx="118" cy="165" r="6" fill="#1a0000"/>
+          <circle cx="182" cy="165" r="6" fill="#1a0000"/>
+          <!-- Eye glare -->
+          <circle cx="114" cy="161" r="3" fill="white" opacity="0.55"/>
+          <circle cx="178" cy="161" r="3" fill="white" opacity="0.55"/>
+          <!-- Eye glow rings (animated via CSS) -->
+          <ellipse cx="118" cy="165" rx="21" ry="18" fill="none" stroke="#ff3300" stroke-width="1.5" opacity="0.4" class="eye-glow"/>
+          <ellipse cx="182" cy="165" rx="21" ry="18" fill="none" stroke="#ff3300" stroke-width="1.5" opacity="0.4" class="eye-glow"/>
+
+          <!-- Nose -->
+          <path d="M138 192 Q150 204 162 192 Q157 212 150 214 Q143 212 138 192 Z" fill="#6b1010"/>
+
+          <!-- Thick mustache -->
+          <path d="M112 212 Q131 203 150 208 Q169 203 188 212 Q178 222 168 218 Q158 224 150 222 Q142 224 132 218 Q122 222 112 212 Z" fill="#110000"/>
+
+          <!-- Stern frown -->
+          <path d="M128 232 Q150 224 172 232" stroke="#110000" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+          <!-- Beard -->
+          <path d="M108 228 Q85 255 90 285 Q118 272 150 278 Q182 272 210 285 Q215 255 192 228 Q172 240 150 240 Q128 240 108 228 Z" fill="#110000"/>
+          <!-- Beard strands -->
+          <path d="M98 258 Q108 280 110 305" stroke="#221100" stroke-width="2" fill="none" opacity="0.8"/>
+          <path d="M150 278 Q150 295 148 312" stroke="#221100" stroke-width="2" fill="none" opacity="0.8"/>
+          <path d="M202 258 Q192 280 190 305" stroke="#221100" stroke-width="2" fill="none" opacity="0.8"/>
+
+          <!-- Flame glow behind Enma (decorative) -->
+          <ellipse cx="150" cy="300" rx="110" ry="20" fill="#cc2200" opacity="0.08" class="glow-pulse"/>
+        </svg>
+
+        <div class="speech-bubble" id="speech-bubble">
+          <p id="speech-text">何を告げ口しに参った？<br>遠慮なく申してみよ。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="complaint-section">
+      <div class="card">
+        <label for="complaint-input" class="input-label">
+          <span class="label-icon">📜</span> 告げ口の内容
+        </label>
+        <textarea
+          id="complaint-input"
+          placeholder="嫌だった出来事や、許せない人の行動を書いてください…&#10;例：「上司が私の案をパクって自分の手柄にした」"
+          rows="5"
+        ></textarea>
+        <button id="judge-btn" class="btn-judge" disabled>
+          <span class="btn-text">閻魔様に判決を仰ぐ</span>
+          <span class="btn-icon">⚖️</span>
+        </button>
+        <p class="empty-warning hidden" id="empty-warning">内容を入力してください</p>
+      </div>
+    </div>
+
+    <div class="verdict-section hidden" id="verdict-section">
+      <div class="verdict-card" id="verdict-card">
+        <div class="verdict-stamp-wrap">
+          <div class="verdict-stamp" id="verdict-stamp"></div>
+        </div>
+        <div class="verdict-body">
+          <p id="verdict-text"></p>
+        </div>
+        <button class="btn-reset" id="reset-btn">もう一件申し立てる</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>これはエンターテインメントです。閻魔様の判決はフィクションであり、事実ではありません。</p>
+  </footer>
+
+  <script src="/static/enma.js"></script>
+</body>
+</html>
